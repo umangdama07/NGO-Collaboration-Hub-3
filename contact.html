@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Contact - NGO Collaboration Hub</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #e0f7fa;
+    color: #004d40;
+    margin: 0;
+    padding-bottom: 40px;
+  }
+  header {
+    background-color: #00796b;
+    color: white;
+    padding: 20px 0;
+    text-align: center;
+  }
+  nav {
+    background-color: #004d40;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 10px 0;
+  }
+  nav a {
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+  }
+  nav a:hover {
+    text-decoration: underline;
+  }
+  main {
+    max-width: 600px;
+    margin: 40px auto;
+    background: white;
+    padding: 30px 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px #004d40;
+  }
+  h2 {
+    margin-top: 0;
+    color: #004d40;
+    text-align: center;
+    margin-bottom: 30px;
+  }
+  form {
+    display: flex;
+    flex-direction: column;
+  }
+  label {
+    font-weight: bold;
+    margin-bottom: 6px;
+    margin-top: 18px;
+  }
+  input[type="text"],
+  input[type="email"],
+  textarea {
+    padding: 10px;
+    border: 2px solid #004d40;
+    border-radius: 5px;
+    font-size: 1em;
+    resize: vertical;
+  }
+  textarea {
+    min-height: 100px;
+  }
+  button[type="submit"] {
+    margin-top: 25px;
+    background-color: #00796b;
+    border: none;
+    color: white;
+    padding: 15px;
+    font-size: 1.1em;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  button[type="submit"]:hover {
+    background-color: #004d40;
+  }
+  .message {
+    margin-top: 20px;
+    font-size: 1.05em;
+    padding: 12px;
+    border-radius: 6px;
+    display: none;
+  }
+  .message.success {
+    background-color: #c8e6c9;
+    color: #256029;
+  }
+  .message.error {
+    background-color: #ffcdd2;
+    color: #c62828;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>NGO Collaboration Hub</h1>
+  <p>Partnering for Sustainable Development Goals</p>
+</header>
+<nav>
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="collaborate.html">Collaborate</a>
+  <a href="goals.html">SDG Goals</a>
+  <a href="resources.html">Resources</a>
+  <a href="contact.html">Contact</a>
+</nav>
+<main>
+  <h2>Contact Us</h2>
+  <form id="contactForm" novalidate>
+    <label for="name">Full Name <span aria-hidden="true" style="color:#c62828">*</span></label>
+    <input type="text" id="name" name="name" placeholder="Your full name" required />
+
+    <label for="email">Email Address <span aria-hidden="true" style="color:#c62828">*</span></label>
+    <input type="email" id="email" name="email" placeholder="you@example.com" required />
+
+    <label for="message">Message <span aria-hidden="true" style="color:#c62828">*</span></label>
+    <textarea id="message" name="message" placeholder="Write your message here..." required></textarea>
+
+    <button type="submit">Send Message</button>
+  </form>
+  <div id="formMessage" class="message" role="alert" aria-live="assertive"></div>
+</main>
+<footer>
+  &copy; 2025 NGO Collaboration Hub. All rights reserved.
+</footer>
+
+<script>
+  document.getElementById('contactForm').addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    const nameInput = this.name.value.trim();
+    const emailInput = this.email.value.trim();
+    const messageInput = this.message.value.trim();
+    const messageBox = document.getElementById('formMessage');
+
+    // Basic validation
+    if (!nameInput || !emailInput || !messageInput) {
+      messageBox.textContent = 'Please fill in all required fields.';
+      messageBox.className = 'message error';
+      messageBox.style.display = 'block';
+      return;
+    }
+    // Simple email regex validation
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(emailInput)) {
+      messageBox.textContent = 'Please enter a valid email address.';
+      messageBox.className = 'message error';
+      messageBox.style.display = 'block';
+      return;
+    }
+
+    // If valid, simulate form submission success
+    messageBox.textContent = 'Thank you for contacting us. We will get back to you shortly!';
+    messageBox.className = 'message success';
+    messageBox.style.display = 'block';
+
+    // Clear form fields
+    this.reset();
+  });
+</script>
+
+</body>
+</html>

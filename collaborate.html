@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Collaborate - NGO Collaboration Hub</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #e0f7fa;
+    color: #004d40;
+  }
+  header {
+    background-color: #00796b;
+    color: white;
+    padding: 20px 0;
+    text-align: center;
+  }
+  nav {
+    background-color: #004d40;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 10px 0;
+  }
+  nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+  }
+  nav a:hover {
+    text-decoration: underline;
+  }
+  main {
+    max-width: 900px;
+    margin: 40px auto;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.07);
+    padding: 40px 32px;
+  }
+  h2 {
+    color: #388e3c;
+    text-align: center;
+    margin-bottom: 32px;
+  }
+  .filters {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+  }
+  .filters button {
+    background: #4caf50;
+    border: none;
+    color: white;
+    padding: 10px 20px;
+    font-size: 1em;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  .filters button.active,
+  .filters button:hover {
+    background: #2e7d32;
+  }
+  ul.collaboration-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  ul.collaboration-list li {
+    background: #e8f5e9;
+    border-left: 6px solid #388e3c;
+    padding: 20px 20px 20px 18px;
+    font-size: 1.15em;
+    border-radius: 8px;
+  }
+  ul.collaboration-list li b {
+    color: #2e7d32;
+  }
+  .summary {
+    margin-top: 24px;
+    background: #dcedc8;
+    color: #33691e;
+    padding: 18px 20px;
+    border-radius: 8px;
+    font-size: 1.1em;
+    text-align: center;
+  }
+  footer {
+    text-align: center;
+    padding: 15px 0;
+    background-color: #2e7d32;
+    color: white;
+    margin-top: 40px;
+  }
+  @media (max-width: 600px) {
+    ul.collaboration-list li {
+      font-size: 1em;
+    }
+    .filters {
+      gap: 8px;
+    }
+    .filters button {
+      padding: 8px 16px;
+      font-size: 0.9em;
+    }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>NGO Collaboration Hub</h1>
+  <p>Partnering for Sustainable Development Goals</p>
+</header>
+<nav>
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="collaborate.html">Collaborate</a>
+  <a href="goals.html">SDG Goals</a>
+  <a href="resources.html">Resources</a>
+  <a href="contact.html">Contact</a>
+</nav>
+<main>
+  <h2>Environmental NGO Collaborations: Inspiring Examples</h2>
+
+  <div class="filters">
+    <button class="active" onclick="filterCollab('all')">All</button>
+    <button onclick="filterCollab('water')">Water Conservation</button>
+    <button onclick="filterCollab('sourcing')">Ethical Sourcing</button>
+    <button onclick="filterCollab('reforestation')">Tree Planting</button>
+    <button onclick="filterCollab('technology')">Tech & Restoration</button>
+    <button onclick="filterCollab('community')">Community Development</button>
+  </div>
+
+  <ul class="collaboration-list" id="collabList">
+    <li data-category="water">
+      <b>Coca-Cola & WWF:</b> Global collaboration for watershed management, water conservation, and ecosystem restoration through Water Stewardship—engaging communities and making industry processes more sustainable.
+    </li>
+    <li data-category="sourcing">
+      <b>Unilever & Oxfam:</b> Working jointly to promote ethical sourcing and biodiversity, supporting smallholder farmers with sustainable agricultural practices and livelihood improvements.
+    </li>
+    <li data-category="reforestation">
+      <b>Garmin India & Marpu Foundation:</b> Large-scale tree plantation and reforestation programs in India, leveraging employee engagement and volunteerism to meet environmental and ESG targets.
+    </li>
+    <li data-category="community">
+      <b>Tata Steel & CInI:</b> Supporting tribal communities via water harvesting, microenterprises, and education—integrating environmental and social objectives.
+    </li>
+    <li data-category="community">
+      <b>Earth5R & Lufthansa Help Alliance:</b> Organized community beach cleanups and plastic recycling in Mumbai, showing international NGO-corporate alliances in action.
+    </li>
+    <li data-category="reforestation">
+      <b>Environmental NGO Coalitions:</b> Joint resource mobilization projects such as mass tree plantations and policy wins for renewable energy adoption.
+    </li>
+    <li data-category="sourcing">
+      <b>Nestlé & Greenpeace International:</b> Enhancing transparency and traceability in palm oil and cocoa supply chains, reducing deforestation and promoting sustainable sourcing.
+    </li>
+    <li data-category="technology">
+      <b>Microsoft & The Nature Conservancy:</b> Use of technology for ecosystem restoration, such as collaborative oyster reef recovery projects to promote biodiversity.
+    </li>
+  </ul>
+
+  <div class="summary">
+    Successful collaborations align shared goals, pool expertise, and offer transparency in operations. Partnerships like these magnify impact—demonstrating how joined forces can address critical issues like water access, reforestation, renewable energy, and ethical sourcing.
+  </div>
+</main>
+
+<footer>
+  &copy; 2025 NGO Collaboration Hub. All rights reserved.
+</footer>
+
+<script>
+  function filterCollab(category) {
+    const items = document.querySelectorAll('#collabList li');
+    const buttons = document.querySelectorAll('.filters button');
+
+    buttons.forEach(btn => btn.classList.remove('active'));
+
+    event.target.classList.add('active');
+
+    items.forEach(item => {
+      if (category === 'all' || item.dataset.category === category) {
+        item.style.display = 'list-item';
+      } else {
+        item.style.display = 'none';
+      }
+    });
+  }
+</script>
+</body>
+</html>

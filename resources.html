@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Resources - NGO Collaboration Hub</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #e0f7fa;
+    color: #004d40;
+  }
+  header {
+    background-color: #00796b;
+    color: white;
+    padding: 20px 0;
+    text-align: center;
+  }
+  nav {
+    background-color: #004d40;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 10px 0;
+  }
+  nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+  }
+  nav a:hover {
+    text-decoration: underline;
+  }
+  main {
+    max-width: 1100px;
+    margin: 40px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px #004d40;
+  }
+  h2, h3 {
+    color: #004d40;
+    margin-top: 0;
+  }
+  .resources-filter {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+  }
+  .resources-filter button {
+    background: #00796b;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 8px 16px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background .2s;
+  }
+  .resources-filter button.active,
+  .resources-filter button:hover {
+    background: #004d40;
+  }
+  .resources-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: space-between;
+  }
+  .resource-card {
+    background: #e0f7fa;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #b2dfdb;
+    flex: 1 1 300px;
+    min-width: 280px;
+    max-width: 48%;
+    padding: 22px;
+    margin-bottom: 18px;
+    transition: box-shadow .2s;
+  }
+  .resource-card:hover {
+    box-shadow: 0 4px 16px #80cbc4;
+  }
+  .resource-card h4 {
+    margin-top: 0;
+    margin-bottom: 8px;
+    color: #00796b;
+  }
+  .reference {
+    margin-top: 20px;
+    font-size: 0.95em;
+    color: #00796b;
+  }
+  footer {
+    text-align: center;
+    padding: 15px 0;
+    background-color: #004d40;
+    color: white;
+    margin-top: 40px;
+  }
+  @media (max-width: 700px) {
+    .resources-list {
+      flex-direction: column;
+      gap: 22px;
+    }
+    .resource-card {
+      max-width: 100%;
+    }
+    main {
+      padding: 20px;
+      margin: 20px;
+    }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>NGO Collaboration Hub</h1>
+  <p>Partnering for Sustainable Development Goals</p>
+</header>
+<nav>
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="collaborate.html">Collaborate</a>
+  <a href="goals.html">SDG Goals</a>
+  <a href="resources.html">Resources</a>
+  <a href="contact.html">Contact</a>
+</nav>
+<main>
+  <h2>Resources</h2>
+  <p>Explore guides, networks, and tools supporting effective tree plantation drives, community greening, and sustainable development.</p>
+
+  <!-- Filter Buttons -->
+  <div class="resources-filter">
+    <button class="active" onclick="filterResources('all')">All</button>
+    <button onclick="filterResources('guides')">Guides & Manuals</button>
+    <button onclick="filterResources('ngo')">NGO Networks</button>
+    <button onclick="filterResources('tools')">Toolkits & Apps</button>
+    <button onclick="filterResources('volunteer')">Volunteering</button>
+  </div>
+
+  <!-- Flexbox Resource Cards -->
+  <div class="resources-list">
+    <div class="resource-card guides">
+      <h4>Tree Planting Guidelines</h4>
+      <p>Step-by-step manuals from the World Agroforestry Platform for site selection, nursery practices, and healthy plantings.</p>
+      <a href="https://www.worldagroforestry.org/product/tree-nurseries-guide" target="_blank">View Resource</a>
+    </div>
+    <div class="resource-card guides tools">
+      <h4>Vegetative Propagation Manual</h4>
+      <p>Training guide covering advanced propagation techniques like cuttings and grafting, suitable for nursery staff and practitioners.</p>
+      <a href="https://www.worldagroforestry.org/publication/vegetative-propagation-training-manual" target="_blank">Download PDF</a>
+    </div>
+    <div class="resource-card ngo volunteer">
+      <h4>Grow Billion Trees Foundation</h4>
+      <p>Connect with NGO-led tree planting events, volunteering opportunities, and support for farmers and corporates in Maharashtra.</p>
+      <a href="https://growbilliontrees.com/" target="_blank">Learn More</a>
+    </div>
+    <div class="resource-card ngo">
+      <h4>Arbor Day Foundation</h4>
+      <p>Global leader offering tree planting guides, collaboration opportunities, and educational resources for all ages.</p>
+      <a href="https://www.arborday.org/" target="_blank">Visit Site</a>
+    </div>
+    <div class="resource-card ngo volunteer">
+      <h4>Plant a Billion Trees (TNC)</h4>
+      <p>Join reforestation campaigns, gift trees, and engage with The Nature Conservancy’s global initiatives.</p>
+      <a href="https://plantabillion.org/" target="_blank">Get Involved</a>
+    </div>
+    <div class="resource-card guides tools">
+      <h4>Greening Mumbai Handbook</h4>
+      <p>Citizens' handbook with practical guidance for urban tree planting and grassroots action.</p>
+      <a href="https://mumbaicity.gov.in/documents/greening-handbook.pdf" target="_blank">Read Handbook</a>
+    </div>
+    <div class="resource-card guides tools">
+      <h4>Step-by-Step Planting Guides</h4>
+      <p>Easy-to-follow manuals covering tree selection, planting, and care for volunteers and organizers.</p>
+      <a href="https://www.treesforcities.org/guides/tree-planting" target="_blank">View Guides</a>
+    </div>
+    <div class="resource-card ngo">
+      <h4>Trees for the Future</h4>
+      <p>Network focused on land restoration, farmer livelihoods, and field-based tree planting across Asia and Africa.</p>
+      <a href="https://trees.org/" target="_blank">Explore Network</a>
+    </div>
+  </div>
+
+  <div class="reference">
+    <strong>References:</strong>
+    <a href="https://csrbox.org/Impact/description/India_CSR_news_10-Green-CSR-projects-by-Indian-companies_53" target="_blank">CSRBOX</a>,
+    <a href="https://give.do/blog/top-10-indian-ngos-working-for-environmental-protection/" target="_blank">Give.do</a>,
+    <a href="https://earth5r.org/co-designing-impact-how-earth5r-builds-public-private-partnerships-that-work/" target="_blank">Earth5R</a>
+  </div>
+</main>
+
+<footer>
+  &copy; 2025 NGO Collaboration Hub. All rights reserved.
+</footer>
+<script>
+function filterResources(category) {
+  // Remove 'active' from all buttons
+  document.querySelectorAll('.resources-filter button').forEach(btn => btn.classList.remove('active'));
+  // Add 'active' to clicked button
+  event.target.classList.add('active');
+  // Hide/show cards
+  document.querySelectorAll('.resource-card').forEach(card => {
+    if (category === 'all') {
+      card.style.display = 'block';
+    } else {
+      if (card.classList.contains(category)) {
+        card.style.display = 'block';
+      } else {
+        card.style.display = 'none';
+      }
+    }
+  });
+}
+</script>
+</body>
+</html>
